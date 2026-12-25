@@ -1,0 +1,1106 @@
+{
+  "type": "FeatureCollection",
+  "name": "Poland selected settlements for WPF map",
+  "metadata": {
+    "source": "cities-&-towns-poland.json",
+    "selection": "Curated geographically spaced cities, 2-4 per province; Trójmiasto aggregates Gdańsk, Gdynia, Sopot",
+    "populationNote": "Values retained from source file; source does not specify a consistent population reference year.",
+    "coordinateOrder": "longitude, latitude",
+    "provinceIdentifiers": "geoBoundaries POL ADM1 shapeISO"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.03006,
+          51.10286
+        ]
+      },
+      "properties": {
+        "name": "Wrocław",
+        "country": "Poland",
+        "region": "Lower Silesia",
+        "provinceId": "PL-DS",
+        "population": 672545,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3081368",
+        "geoname_id": 3081368,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.1619,
+          51.21006
+        ]
+      },
+      "properties": {
+        "name": "Legnica",
+        "country": "Poland",
+        "region": "Lower Silesia",
+        "provinceId": "PL-DS",
+        "population": 106033,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3093692",
+        "geoname_id": 3093692,
+        "sourceFeatureType": "seat of a third-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.72899,
+          50.89973
+        ]
+      },
+      "properties": {
+        "name": "Jelenia Góra",
+        "country": "Poland",
+        "region": "Lower Silesia",
+        "provinceId": "PL-DS",
+        "population": 77366,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3097257",
+        "geoname_id": 3097257,
+        "sourceFeatureType": "populated place"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.00762,
+          53.1235
+        ]
+      },
+      "properties": {
+        "name": "Bydgoszcz",
+        "country": "Poland",
+        "region": "Kujawsko-Pomorskie",
+        "provinceId": "PL-KP",
+        "population": 330038,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3102014",
+        "geoname_id": 3102014,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.59814,
+          53.01375
+        ]
+      },
+      "properties": {
+        "name": "Toruń",
+        "country": "Poland",
+        "region": "Kujawsko-Pomorskie",
+        "provinceId": "PL-KP",
+        "population": 196935,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3083271",
+        "geoname_id": 3083271,
+        "sourceFeatureType": "populated place"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.75366,
+          53.48411
+        ]
+      },
+      "properties": {
+        "name": "Grudziądz",
+        "country": "Poland",
+        "region": "Kujawsko-Pomorskie",
+        "provinceId": "PL-KP",
+        "population": 92552,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3098218",
+        "geoname_id": 3098218,
+        "sourceFeatureType": "populated place"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.57009,
+          51.25058
+        ]
+      },
+      "properties": {
+        "name": "Lublin",
+        "country": "Poland",
+        "region": "Lublin",
+        "provinceId": "PL-LU",
+        "population": 336339,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-765876",
+        "geoname_id": 765876,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.4716,
+          51.14312
+        ]
+      },
+      "properties": {
+        "name": "Chełm",
+        "country": "Poland",
+        "region": "Lublin",
+        "provinceId": "PL-LU",
+        "population": 60231,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-774558",
+        "geoname_id": 774558,
+        "sourceFeatureType": "populated place"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.11652,
+          52.03238
+        ]
+      },
+      "properties": {
+        "name": "Biała Podlaska",
+        "country": "Poland",
+        "region": "Lublin",
+        "provinceId": "PL-LU",
+        "population": 57541,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-776175",
+        "geoname_id": 776175,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.50643,
+          51.93548
+        ]
+      },
+      "properties": {
+        "name": "Zielona Góra",
+        "country": "Poland",
+        "region": "Lubusz",
+        "provinceId": "PL-LB",
+        "population": 118433,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3080165",
+        "geoname_id": 3080165,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.22505,
+          52.73371
+        ]
+      },
+      "properties": {
+        "name": "Gorzów Wielkopolski",
+        "country": "Poland",
+        "region": "Lubusz",
+        "provinceId": "PL-LB",
+        "population": 114567,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3098722",
+        "geoname_id": 3098722,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.13727,
+          51.64205
+        ]
+      },
+      "properties": {
+        "name": "Żary",
+        "country": "Poland",
+        "region": "Lubusz",
+        "provinceId": "PL-LB",
+        "population": 38779,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3080644",
+        "geoname_id": 3080644,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.47395,
+          51.77058
+        ]
+      },
+      "properties": {
+        "name": "Łódź",
+        "country": "Poland",
+        "region": "Łódź Voivodeship",
+        "provinceId": "PL-LD",
+        "population": 639890,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3093133",
+        "geoname_id": 3093133,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.70321,
+          51.40547
+        ]
+      },
+      "properties": {
+        "name": "Piotrków Trybunalski",
+        "country": "Poland",
+        "region": "Łódź Voivodeship",
+        "provinceId": "PL-LD",
+        "population": 80128,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3088972",
+        "geoname_id": 3088972,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.15837,
+          51.95485
+        ]
+      },
+      "properties": {
+        "name": "Skierniewice",
+        "country": "Poland",
+        "region": "Łódź Voivodeship",
+        "provinceId": "PL-LD",
+        "population": 49042,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-759123",
+        "geoname_id": 759123,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.93658,
+          50.06143
+        ]
+      },
+      "properties": {
+        "name": "Kraków",
+        "country": "Poland",
+        "region": "Lesser Poland",
+        "provinceId": "PL-MA",
+        "population": 816614,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3094802",
+        "geoname_id": 3094802,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.98698,
+          50.01381
+        ]
+      },
+      "properties": {
+        "name": "Tarnów",
+        "country": "Poland",
+        "region": "Lesser Poland",
+        "provinceId": "PL-MA",
+        "population": 117799,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-757026",
+        "geoname_id": 757026,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.69705,
+          49.62177
+        ]
+      },
+      "properties": {
+        "name": "Nowy Sącz",
+        "country": "Poland",
+        "region": "Lesser Poland",
+        "provinceId": "PL-MA",
+        "population": 84376,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-763534",
+        "geoname_id": 763534,
+        "sourceFeatureType": "seat of a third-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.01178,
+          52.22977
+        ]
+      },
+      "properties": {
+        "name": "Warszawa",
+        "country": "Poland",
+        "region": "Mazovia",
+        "provinceId": "PL-MZ",
+        "population": 1702139,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-756135",
+        "geoname_id": 756135,
+        "sourceFeatureType": "capital of a political entity"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.14714,
+          51.40253
+        ]
+      },
+      "properties": {
+        "name": "Radom",
+        "country": "Poland",
+        "region": "Mazovia",
+        "provinceId": "PL-MZ",
+        "population": 226794,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-760778",
+        "geoname_id": 760778,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.29006,
+          52.16772
+        ]
+      },
+      "properties": {
+        "name": "Siedlce",
+        "country": "Poland",
+        "region": "Mazovia",
+        "provinceId": "PL-MZ",
+        "population": 77185,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-759412",
+        "geoname_id": 759412,
+        "sourceFeatureType": "populated place"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.61996,
+          52.88141
+        ]
+      },
+      "properties": {
+        "name": "Ciechanów",
+        "country": "Poland",
+        "region": "Mazovia",
+        "provinceId": "PL-MZ",
+        "population": 46438,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-774208",
+        "geoname_id": 774208,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.92604,
+          50.67119
+        ]
+      },
+      "properties": {
+        "name": "Opole",
+        "country": "Poland",
+        "region": "Opole Voivodeship",
+        "provinceId": "PL-OP",
+        "population": 127676,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3090048",
+        "geoname_id": 3090048,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.22606,
+          50.34984
+        ]
+      },
+      "properties": {
+        "name": "Kędzierzyn-Koźle",
+        "country": "Poland",
+        "region": "Opole Voivodeship",
+        "provinceId": "PL-OP",
+        "population": 65636,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3096372",
+        "geoname_id": 3096372,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.33437,
+          50.47379
+        ]
+      },
+      "properties": {
+        "name": "Nysa",
+        "country": "Poland",
+        "region": "Opole Voivodeship",
+        "provinceId": "PL-OP",
+        "population": 47283,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3090436",
+        "geoname_id": 3090436,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.99901,
+          50.04132
+        ]
+      },
+      "properties": {
+        "name": "Rzeszów",
+        "country": "Poland",
+        "region": "Subcarpathia",
+        "provinceId": "PL-PK",
+        "population": 198317,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-759734",
+        "geoname_id": 759734,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.4239,
+          50.28709
+        ]
+      },
+      "properties": {
+        "name": "Mielec",
+        "country": "Poland",
+        "region": "Subcarpathia",
+        "provinceId": "PL-PK",
+        "population": 59509,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-764849",
+        "geoname_id": 764849,
+        "sourceFeatureType": "populated place"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.77058,
+          49.68866
+        ]
+      },
+      "properties": {
+        "name": "Krosno",
+        "country": "Poland",
+        "region": "Subcarpathia",
+        "provinceId": "PL-PK",
+        "population": 47784,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-767470",
+        "geoname_id": 767470,
+        "sourceFeatureType": "seat of a third-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.16433,
+          53.13333
+        ]
+      },
+      "properties": {
+        "name": "Białystok",
+        "country": "Poland",
+        "region": "Podlasie",
+        "provinceId": "PL-PD",
+        "population": 295683,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-776069",
+        "geoname_id": 776069,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.05935,
+          53.17806
+        ]
+      },
+      "properties": {
+        "name": "Łomża",
+        "country": "Poland",
+        "region": "Podlasie",
+        "provinceId": "PL-PD",
+        "population": 62019,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-766027",
+        "geoname_id": 766027,
+        "sourceFeatureType": "populated place"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.97979,
+          53.84321
+        ]
+      },
+      "properties": {
+        "name": "Augustów",
+        "country": "Poland",
+        "region": "Podlasie",
+        "provinceId": "PL-PD",
+        "population": 29752,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-776597",
+        "geoname_id": 776597,
+        "sourceFeatureType": "seat of a third-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.606456,
+          54.411236
+        ]
+      },
+      "properties": {
+        "name": "Trójmiasto",
+        "country": "Poland",
+        "region": "Pomerania",
+        "provinceId": "PL-PM",
+        "population": 779420,
+        "populationYear": null,
+        "settlementType": "urbanArea",
+        "id": "PL-PM-TROJMIASTO",
+        "constituentCities": [
+          {
+            "name": "Gdańsk",
+            "geoname_id": 3099434,
+            "population": 487371
+          },
+          {
+            "name": "Gdynia",
+            "geoname_id": 3099424,
+            "population": 257000
+          },
+          {
+            "name": "Sopot",
+            "geoname_id": 3085151,
+            "population": 35049
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.02872,
+          54.46405
+        ]
+      },
+      "properties": {
+        "name": "Słupsk",
+        "country": "Poland",
+        "region": "Pomerania",
+        "provinceId": "PL-PM",
+        "population": 98608,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3085450",
+        "geoname_id": 3085450,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.02173,
+          50.2597
+        ]
+      },
+      "properties": {
+        "name": "Katowice",
+        "country": "Poland",
+        "region": "Silesia",
+        "provinceId": "PL-SL",
+        "population": 286960,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3096472",
+        "geoname_id": 3096472,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.12409,
+          50.79646
+        ]
+      },
+      "properties": {
+        "name": "Częstochowa",
+        "country": "Poland",
+        "region": "Silesia",
+        "provinceId": "PL-SL",
+        "population": 248125,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3100946",
+        "geoname_id": 3100946,
+        "sourceFeatureType": "seat of a third-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.04686,
+          49.82245
+        ]
+      },
+      "properties": {
+        "name": "Bielsko-Biała",
+        "country": "Poland",
+        "region": "Silesia",
+        "provinceId": "PL-SL",
+        "population": 176515,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3103402",
+        "geoname_id": 3103402,
+        "sourceFeatureType": "seat of a third-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.62752,
+          50.87033
+        ]
+      },
+      "properties": {
+        "name": "Kielce",
+        "country": "Poland",
+        "region": "Świętokrzyskie",
+        "provinceId": "PL-SK",
+        "population": 192468,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-769250",
+        "geoname_id": 769250,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.38525,
+          50.92936
+        ]
+      },
+      "properties": {
+        "name": "Ostrowiec Świętokrzyski",
+        "country": "Poland",
+        "region": "Świętokrzyskie",
+        "provinceId": "PL-SK",
+        "population": 73989,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-762863",
+        "geoname_id": 762863,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.74898,
+          50.68265
+        ]
+      },
+      "properties": {
+        "name": "Sandomierz",
+        "country": "Poland",
+        "region": "Świętokrzyskie",
+        "provinceId": "PL-SK",
+        "population": 25087,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-759603",
+        "geoname_id": 759603,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.49272,
+          53.78376
+        ]
+      },
+      "properties": {
+        "name": "Olsztyn",
+        "country": "Poland",
+        "region": "Warmia-Masuria",
+        "provinceId": "PL-WN",
+        "population": 169793,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-763166",
+        "geoname_id": 763166,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.40884,
+          54.1522
+        ]
+      },
+      "properties": {
+        "name": "Elbląg",
+        "country": "Poland",
+        "region": "Warmia-Masuria",
+        "provinceId": "PL-WN",
+        "population": 127558,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3099759",
+        "geoname_id": 3099759,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.36469,
+          53.82824
+        ]
+      },
+      "properties": {
+        "name": "Ełk",
+        "country": "Poland",
+        "region": "Warmia-Masuria",
+        "provinceId": "PL-WN",
+        "population": 55769,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-772621",
+        "geoname_id": 772621,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.92993,
+          52.40692
+        ]
+      },
+      "properties": {
+        "name": "Poznań",
+        "country": "Poland",
+        "region": "Greater Poland",
+        "provinceId": "PL-WP",
+        "population": 536151,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3088171",
+        "geoname_id": 3088171,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.09102,
+          51.76109
+        ]
+      },
+      "properties": {
+        "name": "Kalisz",
+        "country": "Poland",
+        "region": "Greater Poland",
+        "provinceId": "PL-WP",
+        "population": 108759,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3096880",
+        "geoname_id": 3096880,
+        "sourceFeatureType": "seat of a third-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.25121,
+          52.22338
+        ]
+      },
+      "properties": {
+        "name": "Konin",
+        "country": "Poland",
+        "region": "Greater Poland",
+        "provinceId": "PL-WP",
+        "population": 81258,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3095321",
+        "geoname_id": 3095321,
+        "sourceFeatureType": "populated place"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.55302,
+          53.42894
+        ]
+      },
+      "properties": {
+        "name": "Szczecin",
+        "country": "Poland",
+        "region": "West Pomerania",
+        "provinceId": "PL-ZP",
+        "population": 395513,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3083829",
+        "geoname_id": 3083829,
+        "sourceFeatureType": "seat of a first-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.17222,
+          54.19438
+        ]
+      },
+      "properties": {
+        "name": "Koszalin",
+        "country": "Poland",
+        "region": "West Pomerania",
+        "provinceId": "PL-ZP",
+        "population": 107450,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3095049",
+        "geoname_id": 3095049,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.0499,
+          53.33672
+        ]
+      },
+      "properties": {
+        "name": "Stargard",
+        "country": "Poland",
+        "region": "West Pomerania",
+        "provinceId": "PL-ZP",
+        "population": 71224,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3084840",
+        "geoname_id": 3084840,
+        "sourceFeatureType": "seat of a second-order administrative division"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.58342,
+          54.17565
+        ]
+      },
+      "properties": {
+        "name": "Kołobrzeg",
+        "country": "Poland",
+        "region": "West Pomerania",
+        "provinceId": "PL-ZP",
+        "population": 44377,
+        "populationYear": null,
+        "settlementType": "city",
+        "id": "PL-3095795",
+        "geoname_id": 3095795,
+        "sourceFeatureType": "seat of a third-order administrative division"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace KingdomProgress.ViewModels;
+namespace ProgressMap.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {

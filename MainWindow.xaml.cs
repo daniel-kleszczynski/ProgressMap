@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using ProgressMap.Services;
+using ProgressMap.ViewModels;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +21,9 @@ namespace ProgressMap
         public MainWindow()
         {
             InitializeComponent();
+
+            var polishCities = CityLoader.Load("Data/Poland_Cities.json");
+            DataContext = new MapViewModel(polishCities);
         }
     }
 }
