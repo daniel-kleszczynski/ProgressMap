@@ -7,6 +7,17 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock
+            Text="ProgressMap"
+            FontSize="28"
+            FontWeight="Bold"
+            HorizontalAlignment="Center"/>
+            <TextBlock
+            Text="{Binding Cities.Count, StringFormat='Loaded cities: {0}'}"
+            FontSize="18"
+            Margin="0,15,0,0"
+            HorizontalAlignment="Center"/>
+        </StackPanel>
     </Grid>
 </Window>
