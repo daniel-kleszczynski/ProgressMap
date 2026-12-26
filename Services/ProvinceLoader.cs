@@ -32,15 +32,13 @@ public static class ProvinceLoader
 
             if (type == "Polygon")
             {
-                foreach (var ring in coordinates.EnumerateArray())
-                    province.Polygons.Add(ReadRing(ring));
+                province.Polygons.Add(ReadPolygon(coordinates));
             }
             else if (type == "MultiPolygon")
             {
                 foreach (var polygon in coordinates.EnumerateArray())
                 {
-                    foreach (var ring in polygon.EnumerateArray())
-                        province.Polygons.Add(ReadRing(ring));
+                    province.Polygons.Add(ReadPolygon(polygon));
                 }
             }
 
@@ -48,6 +46,18 @@ public static class ProvinceLoader
         }
 
         return provinces;
+    }
+
+    private static GeoPolygon ReadPolygon(JsonElement coordinates)
+    {
+        var polygon = new GeoPolygon();
+
+        foreach (var ring in coordinates.EnumerateArray())
+        {
+            polygon.Rings.Add(ReadRing(ring));
+        }
+
+        return polygon;
     }
 
     private static List<GeoPoint> ReadRing(JsonElement ring)
