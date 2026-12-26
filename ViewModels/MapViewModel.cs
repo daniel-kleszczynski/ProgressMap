@@ -7,11 +7,16 @@ public partial class MapViewModel : ObservableObject
 {
     public IReadOnlyList<City> Cities { get; }
 
+    public IReadOnlyList<Province> Provinces { get; }
+
     [ObservableProperty]
     private City? selectedCity;
 
-    public MapViewModel(IReadOnlyList<City> cities)
+    public MapViewModel(
+        IReadOnlyList<City> cities,
+        IReadOnlyList<Province> provinces)
     {
         Cities = cities;
+        Provinces = provinces;
     }
 }
