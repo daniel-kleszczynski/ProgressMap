@@ -1,14 +1,21 @@
-﻿using System.Windows;
-using System.Windows.Media;
-using ProgressMap.Models;
+﻿using ProgressMap.Models;
 using ProgressMap.Services;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Media;
 
 namespace ProgressMap.Controls;
 
 public class ProvinceMapControl : FrameworkElement
 {
+    private const double MinZoom = 0.5;
+    private const double MaxZoom = 5.0;
+    private const double ZoomFactor = 1.15;
     private const double MapMargin = 30;
     private const double BorderThickness = 0.02;
+
+    private double _zoom = 1.0;
+    
 
     public static readonly DependencyProperty ProvincesProperty =
         DependencyProperty.Register(
@@ -31,12 +38,18 @@ public class ProvinceMapControl : FrameworkElement
     {
         base.OnRender(drawingContext);
 
+        drawingContext.DrawRectangle(
+            Brushes.Transparent,
+            null,
+            new Rect(0, 0, ActualWidth, ActualHeight)
+        );
+
         Rect mapBounds = CalculateBounds();
 
         if (!CanRender(mapBounds))
             return;
 
-        double scale = CalculateScale(mapBounds);
+        double scale = CalculateScale(mapBounds) * _zoom;
         Vector offset = CalculateCenterOffset(mapBounds, scale);
 
         ApplyMapTransform(drawingContext, mapBounds, scale, offset);
@@ -50,7 +63,22 @@ public class ProvinceMapControl : FrameworkElement
             RestoreDrawingContext(drawingContext);
         }
     }
+    protected override void OnMouseWheel(MouseWheelEventArgs e)
+    {
+        base.OnMouseWheel(e);
 
+        double factor = e.Delta > 0 ? ZoomFactor : 1.0 / ZoomFactor;
+
+        _zoom = Math.Clamp(
+            _zoom * factor,
+            MinZoom,
+            MaxZoom
+        );
+
+        InvalidateVisual();
+
+        e.Handled = true;
+    }
     private bool CanRender(Rect bounds)
     {
         return !bounds.IsEmpty
