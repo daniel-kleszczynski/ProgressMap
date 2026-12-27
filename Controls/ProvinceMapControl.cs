@@ -88,15 +88,13 @@ public class ProvinceMapControl : FrameworkElement
             ? ZoomFactor
             : 1.0 / ZoomFactor;
 
-        _zoom = Math.Clamp(
+        double newZoom = Math.Clamp(
             _zoom * factor,
             MinZoom,
             MaxZoom
         );
 
-        ClampPanOffset();
-
-        InvalidateVisual();
+        ZoomAtPosition(e.GetPosition(this), newZoom);
 
         e.Handled = true;
     }
@@ -345,5 +343,37 @@ public class ProvinceMapControl : FrameworkElement
             minOffsetY,
             maxOffsetY
         );
+    }
+
+    private void ZoomAtPosition(Point mousePosition, double newZoom)
+    {
+        Rect bounds = CalculateBounds();
+
+        if (!CanRender(bounds))
+            return;
+
+        double oldScale = CalculateScale(bounds) * _zoom;
+        double newScale = CalculateScale(bounds) * newZoom;
+
+        Vector oldCenter = CalculateCenterOffset(bounds, oldScale);
+        Vector newCenter = CalculateCenterOffset(bounds, newScale);
+
+        // Find the map coordinate currently under the cursor.
+        Point mapPosition = new Point(
+            (mousePosition.X - oldCenter.X - _panOffset.X) / oldScale,
+            (mousePosition.Y - oldCenter.Y - _panOffset.Y) / oldScale
+        );
+
+        // Adjust panning so that the same map coordinate
+        // remains under the cursor after zooming.
+        _panOffset = new Vector(
+            mousePosition.X - mapPosition.X * newScale - newCenter.X,
+            mousePosition.Y - mapPosition.Y * newScale - newCenter.Y
+        );
+
+        _zoom = newZoom;
+
+        ClampPanOffset();
+        InvalidateVisual();
     }
 }
