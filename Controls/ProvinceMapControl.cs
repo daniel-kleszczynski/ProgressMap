@@ -16,6 +16,10 @@ public class ProvinceMapControl : FrameworkElement
     private const double BorderThickness = 0.02;
     private const double CityMarkerRadius = 5;
 
+    private const double ProgressBarWidth = 100;
+    private const double ProgressBarHeight = 6;
+    private const double ProgressBarSpacing = 5;
+
     private double _zoom = 1.0;
     private Vector _panOffset = new(0, 0);
 
@@ -57,6 +61,25 @@ public class ProvinceMapControl : FrameworkElement
     {
         get => (IReadOnlyList<City>?)GetValue(CitiesProperty);
         set => SetValue(CitiesProperty, value);
+    }
+
+    public static readonly DependencyProperty CityProgressProperty =
+    DependencyProperty.Register(
+        nameof(CityProgress),
+        typeof(IReadOnlyDictionary<string, CityProgress>),
+        typeof(ProvinceMapControl),
+        new FrameworkPropertyMetadata(
+            null,
+            FrameworkPropertyMetadataOptions.AffectsRender
+        )
+    );
+
+    public IReadOnlyDictionary<string, CityProgress>? CityProgress
+    {
+        get => (IReadOnlyDictionary<string, CityProgress>?)
+            GetValue(CityProgressProperty);
+
+        set => SetValue(CityProgressProperty, value);
     }
 
     public ProvinceMapControl()
@@ -426,11 +449,12 @@ public class ProvinceMapControl : FrameworkElement
             );
         }
     }
-
     private void DrawCityLabels(DrawingContext drawingContext, double scale)
     {
         if (Cities is null)
             return;
+
+        double pixelsPerDip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
 
         foreach (var city in Cities)
         {
@@ -442,15 +466,22 @@ public class ProvinceMapControl : FrameworkElement
 
             Point position = MapProjection.Project(location);
 
-            var text = new FormattedText(
+            var nameText = new FormattedText(
                 city.Name,
                 System.Globalization.CultureInfo.CurrentCulture,
                 FlowDirection.LeftToRight,
                 new Typeface("Segoe UI"),
                 12,
                 Brushes.White,
-                VisualTreeHelper.GetDpi(this).PixelsPerDip
+                pixelsPerDip
             );
+
+            CityProgress? progress = null;
+
+            if (CityProgress is not null)
+            {
+                CityProgress.TryGetValue(city.Id, out progress);
+            }
 
             drawingContext.PushTransform(
                 new TranslateTransform(position.X, position.Y)
@@ -460,13 +491,96 @@ public class ProvinceMapControl : FrameworkElement
                 new ScaleTransform(1.0 / scale, 1.0 / scale)
             );
 
-            drawingContext.DrawText(
-                text,
-                new Point(CityMarkerRadius + 4, -text.Height / 2)
-            );
+            try
+            {
+                double x = CityMarkerRadius + 4;
+                double y = -nameText.Height / 2;
 
-            drawingContext.Pop();
-            drawingContext.Pop();
+                drawingContext.DrawText(
+                    nameText,
+                    new Point(x, y)
+                );
+
+                if (progress is not null)
+                {
+                    string progressLabel =
+                        $"{progress.CurrentPoints} / {progress.RequiredPoints} PP " +
+                        $"({progress.Percentage:F1}%)";
+
+                    var progressText = new FormattedText(
+                        progressLabel,
+                        System.Globalization.CultureInfo.CurrentCulture,
+                        FlowDirection.LeftToRight,
+                        new Typeface("Segoe UI"),
+                        10,
+                        Brushes.LightGray,
+                        pixelsPerDip
+                    );
+
+                    double progressTextY = y + nameText.Height + 2;
+
+                    drawingContext.DrawText(
+                        progressText,
+                        new Point(x, progressTextY)
+                    );
+
+                    double barY =
+                        progressTextY +
+                        progressText.Height +
+                        ProgressBarSpacing;
+
+                    DrawProgressBar(
+                        drawingContext,
+                        progress,
+                        x,
+                        barY
+                    );
+                }
+            }
+            finally
+            {
+                drawingContext.Pop();
+                drawingContext.Pop();
+            }
         }
+    }
+
+    private static void DrawProgressBar(
+    DrawingContext drawingContext,
+    CityProgress progress,
+    double x,
+    double y)
+    {
+        double percentage = progress.Percentage / 100.0;
+
+        var background = new Rect(
+            x,
+            y,
+            ProgressBarWidth,
+            ProgressBarHeight
+        );
+
+        var foreground = new Rect(
+            x,
+            y,
+            ProgressBarWidth * percentage,
+            ProgressBarHeight
+        );
+
+        drawingContext.DrawRoundedRectangle(
+            Brushes.DimGray,
+            null,
+            background,
+            3,
+            3
+        );
+
+        drawingContext.DrawRoundedRectangle(
+            percentage >= 1.0 ? Brushes.ForestGreen : Brushes.Goldenrod,
+            null,
+            foreground,
+            3,
+            3
+        );
     }
 }

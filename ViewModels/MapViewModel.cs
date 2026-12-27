@@ -8,6 +8,7 @@ public partial class MapViewModel : ObservableObject
     public IReadOnlyList<City> Cities { get; }
 
     public IReadOnlyList<Province> Provinces { get; }
+    public IReadOnlyDictionary<string, CityProgress> CityProgress { get; }
 
     [ObservableProperty]
     private City? selectedCity;
@@ -18,5 +19,14 @@ public partial class MapViewModel : ObservableObject
     {
         Cities = cities;
         Provinces = provinces;
+
+        CityProgress = cities.ToDictionary(
+        city => city.Id,
+        city => new CityProgress
+        {
+            CityId = city.Id,
+            CurrentPoints = 36,
+            RequiredPoints = 345
+        });
     }
 }
