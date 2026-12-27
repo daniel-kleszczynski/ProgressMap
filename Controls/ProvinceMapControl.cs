@@ -14,6 +14,7 @@ public class ProvinceMapControl : FrameworkElement
     private const double MapMargin = 30;
     private const double ExternalMapMargin = 100;
     private const double BorderThickness = 0.02;
+    private const double CityMarkerRadius = 5;
 
     private double _zoom = 1.0;
     private Vector _panOffset = new(0, 0);
@@ -91,7 +92,7 @@ public class ProvinceMapControl : FrameworkElement
         try
         {
             DrawProvinces(drawingContext);
-            DrawCities(drawingContext);
+            DrawCities(drawingContext, scale);
         }
         finally
         {
@@ -395,15 +396,15 @@ public class ProvinceMapControl : FrameworkElement
         InvalidateVisual();
     }
 
-    private void DrawCities(DrawingContext drawingContext)
+    private void DrawCities(DrawingContext drawingContext, double scale)
     {
         if (Cities is null)
             return;
 
         var fill = Brushes.Gold;
-        var border = new Pen(Brushes.Black, 0.015);
+        var border = new Pen(Brushes.Black, 1.0 / scale);
 
-        const double markerRadius = 0.05;
+        double markerRadius = CityMarkerRadius / scale;
 
         foreach (var city in Cities)
         {
