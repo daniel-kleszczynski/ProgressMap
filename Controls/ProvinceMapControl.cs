@@ -12,10 +12,17 @@ public class ProvinceMapControl : FrameworkElement
     private const double MaxZoom = 5.0;
     private const double ZoomFactor = 1.15;
     private const double MapMargin = 30;
+    private const double ExternalMapMargin = 100;
     private const double BorderThickness = 0.02;
 
     private double _zoom = 1.0;
-    
+    private Vector _panOffset = new(0, 0);
+
+    private const double EdgeScrollZone = 30;
+    private const double EdgeScrollSpeed = 1500;
+
+    private readonly System.Windows.Threading.DispatcherTimer _scrollTimer;
+    private Point _mousePosition;
 
     public static readonly DependencyProperty ProvincesProperty =
         DependencyProperty.Register(
@@ -27,6 +34,16 @@ public class ProvinceMapControl : FrameworkElement
                 FrameworkPropertyMetadataOptions.AffectsRender
             )
         );
+
+    public ProvinceMapControl()
+    {
+        _scrollTimer = new System.Windows.Threading.DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(16)
+        };
+
+        _scrollTimer.Tick += OnScrollTimerTick;
+    }
 
     public IReadOnlyList<Province>? Provinces
     {
@@ -50,7 +67,7 @@ public class ProvinceMapControl : FrameworkElement
             return;
 
         double scale = CalculateScale(mapBounds) * _zoom;
-        Vector offset = CalculateCenterOffset(mapBounds, scale);
+        Vector offset = CalculateCenterOffset(mapBounds, scale) + _panOffset;
 
         ApplyMapTransform(drawingContext, mapBounds, scale, offset);
 
@@ -67,7 +84,9 @@ public class ProvinceMapControl : FrameworkElement
     {
         base.OnMouseWheel(e);
 
-        double factor = e.Delta > 0 ? ZoomFactor : 1.0 / ZoomFactor;
+        double factor = e.Delta > 0
+            ? ZoomFactor
+            : 1.0 / ZoomFactor;
 
         _zoom = Math.Clamp(
             _zoom * factor,
@@ -75,10 +94,68 @@ public class ProvinceMapControl : FrameworkElement
             MaxZoom
         );
 
+        ClampPanOffset();
+
         InvalidateVisual();
 
         e.Handled = true;
     }
+
+    protected override void OnMouseMove(MouseEventArgs e)
+    {
+        base.OnMouseMove(e);
+
+        _mousePosition = e.GetPosition(this);
+    }
+
+    protected override void OnMouseEnter(MouseEventArgs e)
+    {
+        base.OnMouseEnter(e);
+
+        _mousePosition = e.GetPosition(this);
+        _scrollTimer.Start();
+    }
+
+    protected override void OnMouseLeave(MouseEventArgs e)
+    {
+        base.OnMouseLeave(e);
+
+        _scrollTimer.Stop();
+    }
+    private void OnScrollTimerTick(object? sender, EventArgs e)
+    {
+        Vector direction = CalculateScrollDirection();
+
+        if (direction.LengthSquared == 0)
+            return;
+
+        double seconds = _scrollTimer.Interval.TotalSeconds;
+
+        _panOffset += direction * EdgeScrollSpeed * seconds;
+
+        ClampPanOffset();
+
+        InvalidateVisual();
+    }
+
+    private Vector CalculateScrollDirection()
+    {
+        double x = 0;
+        double y = 0;
+
+        if (_mousePosition.X < EdgeScrollZone)
+            x = 1;
+        else if (_mousePosition.X > ActualWidth - EdgeScrollZone)
+            x = -1;
+
+        if (_mousePosition.Y < EdgeScrollZone)
+            y = 1;
+        else if (_mousePosition.Y > ActualHeight - EdgeScrollZone)
+            y = -1;
+
+        return new Vector(x, y);
+    }
+
     private bool CanRender(Rect bounds)
     {
         return !bounds.IsEmpty
@@ -138,7 +215,6 @@ public class ProvinceMapControl : FrameworkElement
             drawingContext.DrawGeometry(fill, border, geometry);
         }
     }
-
     private static StreamGeometry CreateProvinceGeometry(Province province)
     {
         var geometry = new StreamGeometry
@@ -209,6 +285,65 @@ public class ProvinceMapControl : FrameworkElement
             minY,
             maxX - minX,
             maxY - minY
+        );
+    }
+    private void ClampPanOffset()
+    {
+        Rect bounds = CalculateBounds();
+
+        if (!CanRender(bounds))
+            return;
+
+        double scale = CalculateScale(bounds) * _zoom;
+
+        double mapWidth = bounds.Width * scale;
+        double mapHeight = bounds.Height * scale;
+
+        Vector centerOffset = CalculateCenterOffset(bounds, scale);
+
+        double minOffsetX;
+        double maxOffsetX;
+
+        double minOffsetY;
+        double maxOffsetY;
+
+        if (mapWidth <= ActualWidth - 2 * ExternalMapMargin)
+        {
+            // Small map: keep it centered.
+            minOffsetX = maxOffsetX = 0;
+        }
+        else
+        {
+            minOffsetX =
+                ActualWidth - ExternalMapMargin - mapWidth - centerOffset.X;
+
+            maxOffsetX =
+                ExternalMapMargin - centerOffset.X;
+        }
+
+        if (mapHeight <= ActualHeight - 2 * ExternalMapMargin)
+        {
+            minOffsetY = maxOffsetY = 0;
+        }
+        else
+        {
+            minOffsetY =
+                ActualHeight - ExternalMapMargin - mapHeight - centerOffset.Y;
+
+            maxOffsetY =
+                ExternalMapMargin - centerOffset.Y;
+        }
+
+        _panOffset.X = Math.Clamp(
+            _panOffset.X,
+            minOffsetX,
+            maxOffsetX
+        );
+
+        _panOffset.Y = Math.Clamp(
+            _panOffset.Y,
+            minOffsetY,
+            maxOffsetY
         );
     }
 }
