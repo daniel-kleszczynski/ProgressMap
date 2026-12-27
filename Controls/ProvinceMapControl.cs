@@ -35,6 +35,29 @@ public class ProvinceMapControl : FrameworkElement
             )
         );
 
+    public IReadOnlyList<Province>? Provinces
+    {
+        get => (IReadOnlyList<Province>?)GetValue(ProvincesProperty);
+        set => SetValue(ProvincesProperty, value);
+    }
+
+    public static readonly DependencyProperty CitiesProperty =
+    DependencyProperty.Register(
+        nameof(Cities),
+        typeof(IReadOnlyList<City>),
+        typeof(ProvinceMapControl),
+        new FrameworkPropertyMetadata(
+            null,
+            FrameworkPropertyMetadataOptions.AffectsRender
+        )
+    );
+
+    public IReadOnlyList<City>? Cities
+    {
+        get => (IReadOnlyList<City>?)GetValue(CitiesProperty);
+        set => SetValue(CitiesProperty, value);
+    }
+
     public ProvinceMapControl()
     {
         _scrollTimer = new System.Windows.Threading.DispatcherTimer
@@ -43,13 +66,7 @@ public class ProvinceMapControl : FrameworkElement
         };
 
         _scrollTimer.Tick += OnScrollTimerTick;
-    }
-
-    public IReadOnlyList<Province>? Provinces
-    {
-        get => (IReadOnlyList<Province>?)GetValue(ProvincesProperty);
-        set => SetValue(ProvincesProperty, value);
-    }
+    }    
 
     protected override void OnRender(DrawingContext drawingContext)
     {
@@ -74,6 +91,7 @@ public class ProvinceMapControl : FrameworkElement
         try
         {
             DrawProvinces(drawingContext);
+            DrawCities(drawingContext);
         }
         finally
         {
@@ -375,5 +393,35 @@ public class ProvinceMapControl : FrameworkElement
 
         ClampPanOffset();
         InvalidateVisual();
+    }
+
+    private void DrawCities(DrawingContext drawingContext)
+    {
+        if (Cities is null)
+            return;
+
+        var fill = Brushes.Gold;
+        var border = new Pen(Brushes.Black, 0.015);
+
+        const double markerRadius = 0.05;
+
+        foreach (var city in Cities)
+        {
+            var location = new GeoPoint
+            {
+                Longitude = city.Longitude,
+                Latitude = city.Latitude
+            };
+
+            Point position = MapProjection.Project(location);
+
+            drawingContext.DrawEllipse(
+                fill,
+                border,
+                position,
+                markerRadius,
+                markerRadius
+            );
+        }
     }
 }

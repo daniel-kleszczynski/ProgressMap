@@ -9,6 +9,7 @@
         Title="MainWindow" Height="450" Width="800">
     <Grid Background="#17232B">
         <controls:ProvinceMapControl
-        Provinces="{Binding Provinces}" />
+        Provinces="{Binding Provinces}"
+        Cities="{Binding Cities}"  />
     </Grid>
 </Window>
