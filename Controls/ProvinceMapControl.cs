@@ -93,6 +93,7 @@ public class ProvinceMapControl : FrameworkElement
         {
             DrawProvinces(drawingContext);
             DrawCities(drawingContext, scale);
+            DrawCityLabels(drawingContext, scale);
         }
         finally
         {
@@ -423,6 +424,49 @@ public class ProvinceMapControl : FrameworkElement
                 markerRadius,
                 markerRadius
             );
+        }
+    }
+
+    private void DrawCityLabels(DrawingContext drawingContext, double scale)
+    {
+        if (Cities is null)
+            return;
+
+        foreach (var city in Cities)
+        {
+            var location = new GeoPoint
+            {
+                Longitude = city.Longitude,
+                Latitude = city.Latitude
+            };
+
+            Point position = MapProjection.Project(location);
+
+            var text = new FormattedText(
+                city.Name,
+                System.Globalization.CultureInfo.CurrentCulture,
+                FlowDirection.LeftToRight,
+                new Typeface("Segoe UI"),
+                12,
+                Brushes.White,
+                VisualTreeHelper.GetDpi(this).PixelsPerDip
+            );
+
+            drawingContext.PushTransform(
+                new TranslateTransform(position.X, position.Y)
+            );
+
+            drawingContext.PushTransform(
+                new ScaleTransform(1.0 / scale, 1.0 / scale)
+            );
+
+            drawingContext.DrawText(
+                text,
+                new Point(CityMarkerRadius + 4, -text.Height / 2)
+            );
+
+            drawingContext.Pop();
+            drawingContext.Pop();
         }
     }
 }
