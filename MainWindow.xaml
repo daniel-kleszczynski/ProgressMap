@@ -11,6 +11,7 @@
         <controls:ProvinceMapControl
         Provinces="{Binding Provinces}"
         Cities="{Binding Cities}"
-        CityProgress="{Binding CityProgress}" />
+        CityProgress="{Binding CityProgress}"
+        SelectedCity="{Binding SelectedCity, Mode=TwoWay}" />
     </Grid>
 </Window>

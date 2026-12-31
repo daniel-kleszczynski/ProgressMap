@@ -19,12 +19,16 @@ public class ProvinceMapControl : FrameworkElement
     private const double ProgressBarWidth = 100;
     private const double ProgressBarHeight = 6;
     private const double ProgressBarSpacing = 5;
+    private const double CityHitMargin = 6;
+    private const double CityMarkerHitRadius = 10;
 
     private double _zoom = 1.0;
     private Vector _panOffset = new(0, 0);
 
     private const double EdgeScrollZone = 30;
     private const double EdgeScrollSpeed = 1500;
+    private const double ProgressVisibilityZoom = 1.5;
+    private bool ShowCityProgress => _zoom >= ProgressVisibilityZoom;
 
     private readonly System.Windows.Threading.DispatcherTimer _scrollTimer;
     private Point _mousePosition;
@@ -81,6 +85,24 @@ public class ProvinceMapControl : FrameworkElement
             GetValue(CityProgressProperty);
 
         set => SetValue(CityProgressProperty, value);
+    }
+
+    public static readonly DependencyProperty SelectedCityProperty =
+    DependencyProperty.Register(
+        nameof(SelectedCity),
+        typeof(City),
+        typeof(ProvinceMapControl),
+        new FrameworkPropertyMetadata(
+            null,
+            FrameworkPropertyMetadataOptions.AffectsRender |
+            FrameworkPropertyMetadataOptions.BindsTwoWayByDefault
+        )
+    );
+
+    public City? SelectedCity
+    {
+        get => (City?)GetValue(SelectedCityProperty);
+        set => SetValue(SelectedCityProperty, value);
     }
 
     public ProvinceMapControl()
@@ -175,6 +197,21 @@ public class ProvinceMapControl : FrameworkElement
         _hoveredCity = null;
         InvalidateVisual();
     }
+
+    protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
+    {
+        base.OnMouseLeftButtonDown(e);
+
+        Point mousePosition = e.GetPosition(this);
+
+        City? city = FindCityAtPosition(mousePosition);
+
+        SetCurrentValue(SelectedCityProperty, city);
+
+        e.Handled = true;
+    }
+
+
     private void OnScrollTimerTick(object? sender, EventArgs e)
     {
         Vector direction = CalculateScrollDirection();
@@ -452,15 +489,20 @@ public class ProvinceMapControl : FrameworkElement
 
             Point position = MapProjection.Project(location);
 
+            bool isSelected = city == SelectedCity;
             bool isHovered = city == _hoveredCity;
 
-            var markerFill = isHovered
-                ? Brushes.White
-                : fill;
+            var markerFill = isSelected
+                ? Brushes.LimeGreen
+                : isHovered
+                    ? Brushes.White
+                    : Brushes.Gold;
 
-            double radius = isHovered
-                ? markerRadius * 1.5
-                : markerRadius;
+            double radius = isSelected
+                ? markerRadius * 1.8
+                : isHovered
+                    ? markerRadius * 1.5
+                    : markerRadius;
 
             drawingContext.DrawEllipse(
                 markerFill,
@@ -523,7 +565,7 @@ public class ProvinceMapControl : FrameworkElement
                     new Point(x, y)
                 );
 
-                if (progress is not null)
+                if (ShowCityProgress && progress is not null)
                 {
                     string progressLabel =
                         $"{progress.CurrentPoints} / {progress.RequiredPoints} PP " +
@@ -617,30 +659,114 @@ public class ProvinceMapControl : FrameworkElement
             return null;
 
         double scale = CalculateScale(bounds) * _zoom;
-
         Vector offset = CalculateCenterOffset(bounds, scale) + _panOffset;
 
-        const double hitRadius = 10;
+        double pixelsPerDip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
+
+        City? closestMarkerCity = null;
+        double closestMarkerDistance = double.MaxValue;
+
+        City? closestLabelCity = null;
+        double closestLabelDistance = double.MaxValue;
 
         foreach (var city in Cities)
         {
-            var location = new GeoPoint
+            Point mapPosition = MapProjection.Project(new GeoPoint
             {
                 Longitude = city.Longitude,
                 Latitude = city.Latitude
-            };
-
-            Point mapPosition = MapProjection.Project(location);
+            });
 
             Point screenPosition = new(
                 (mapPosition.X - bounds.X) * scale + offset.X,
                 (mapPosition.Y - bounds.Y) * scale + offset.Y
             );
 
-            if ((screenPosition - mousePosition).Length <= hitRadius)
-                return city;
+            // Check marker distance.
+            double markerDistance =
+                (screenPosition - mousePosition).Length;
+
+            if (markerDistance <= CityMarkerHitRadius &&
+                markerDistance < closestMarkerDistance)
+            {
+                closestMarkerCity = city;
+                closestMarkerDistance = markerDistance;
+            }
+
+            // Calculate label dimensions.
+            var nameText = new FormattedText(
+                city.Name,
+                System.Globalization.CultureInfo.CurrentCulture,
+                FlowDirection.LeftToRight,
+                new Typeface("Segoe UI"),
+                12,
+                Brushes.White,
+                pixelsPerDip
+            );
+
+            double labelX = screenPosition.X + CityMarkerRadius + 4;
+            double labelY = screenPosition.Y - nameText.Height / 2;
+
+            double labelWidth = nameText.Width;
+            double labelHeight = nameText.Height;
+
+            if (ShowCityProgress &&
+                CityProgress is not null &&
+                CityProgress.TryGetValue(city.Id, out var progress))
+            {
+                string progressLabel =
+                    $"{progress.CurrentPoints} / {progress.RequiredPoints} PP " +
+                    $"({progress.Percentage:F1}%)";
+
+                var progressText = new FormattedText(
+                    progressLabel,
+                    System.Globalization.CultureInfo.CurrentCulture,
+                    FlowDirection.LeftToRight,
+                    new Typeface("Segoe UI"),
+                    10,
+                    Brushes.LightGray,
+                    pixelsPerDip
+                );
+
+                labelWidth = Math.Max(
+                    labelWidth,
+                    Math.Max(progressText.Width, ProgressBarWidth)
+                );
+
+                labelHeight +=
+                    2 +
+                    progressText.Height +
+                    ProgressBarSpacing +
+                    ProgressBarHeight;
+            }
+
+            Rect labelBounds = new(
+                labelX - CityHitMargin,
+                labelY - CityHitMargin,
+                labelWidth + 2 * CityHitMargin,
+                labelHeight + 2 * CityHitMargin
+            );
+
+            if (labelBounds.Contains(mousePosition))
+            {
+                // Distance to the label's center.
+                Point labelCenter = new(
+                    labelBounds.X + labelBounds.Width / 2,
+                    labelBounds.Y + labelBounds.Height / 2
+                );
+
+                double labelDistance =
+                    (labelCenter - mousePosition).Length;
+
+                if (labelDistance < closestLabelDistance)
+                {
+                    closestLabelCity = city;
+                    closestLabelDistance = labelDistance;
+                }
+            }
         }
 
-        return null;
+        // Marker selection always takes priority.
+        return closestMarkerCity ?? closestLabelCity;
     }
 }
