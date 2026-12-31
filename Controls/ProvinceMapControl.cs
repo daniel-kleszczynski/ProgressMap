@@ -595,9 +595,18 @@ public class ProvinceMapControl : FrameworkElement
         if (Cities is null)
             return;
 
+        Rect bounds = CalculateBounds();
+
+        if (!CanRender(bounds))
+            return;
+
+        Vector offset = CalculateCenterOffset(bounds, scale) + _panOffset;
+
+        var occupiedAreas = new List<Rect>();
+
         double pixelsPerDip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
 
-        foreach (var city in Cities)
+        foreach (var city in Cities.OrderByDescending(c => c == SelectedCity))
         {
             var location = new GeoPoint
             {
@@ -617,6 +626,17 @@ public class ProvinceMapControl : FrameworkElement
                 pixelsPerDip
             );
 
+            Point screenPosition = new(
+    (position.X - bounds.X) * scale + offset.X,
+    (position.Y - bounds.Y) * scale + offset.Y
+);
+
+            double labelX = screenPosition.X + CityMarkerRadius + 4;
+            double labelY = screenPosition.Y - nameText.Height / 2;
+
+            double labelWidth = nameText.Width;
+            double labelHeight = nameText.Height;
+
             CityProgress? progress = null;
 
             if (CityProgress is not null)
@@ -624,6 +644,50 @@ public class ProvinceMapControl : FrameworkElement
                 CityProgress.TryGetValue(city.Id, out progress);
             }
 
+            bool showProgress = (ShowCityProgress || city == SelectedCity) && progress is not null;
+
+            if (showProgress)
+            {
+                string progressLabel =
+                    $"{progress!.CurrentPoints} / {progress.RequiredPoints} PP " +
+                    $"({progress.Percentage:F1}%)";
+
+                var progressText = new FormattedText(
+                    progressLabel,
+                    System.Globalization.CultureInfo.CurrentCulture,
+                    FlowDirection.LeftToRight,
+                    new Typeface("Segoe UI"),
+                    10,
+                    Brushes.LightGray,
+                    pixelsPerDip
+                );
+
+                labelWidth = Math.Max(
+                    labelWidth,
+                    Math.Max(progressText.Width, ProgressBarWidth)
+                );
+
+                labelHeight +=
+                    2 +
+                    progressText.Height +
+                    ProgressBarSpacing +
+                    ProgressBarHeight;
+            }
+
+            Rect labelBounds = new(
+                labelX,
+                labelY,
+                labelWidth,
+                labelHeight
+            );
+
+            labelBounds.Inflate(4, 4);
+
+            if (occupiedAreas.Any(area => area.IntersectsWith(labelBounds)))
+                continue;
+
+            occupiedAreas.Add(labelBounds);
+            
             drawingContext.PushTransform(
                 new TranslateTransform(position.X, position.Y)
             );
