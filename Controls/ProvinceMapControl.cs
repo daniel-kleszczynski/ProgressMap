@@ -28,11 +28,22 @@ public class ProvinceMapControl : FrameworkElement
     private const double EdgeScrollZone = 30;
     private const double EdgeScrollSpeed = 1500;
     private const double ProgressVisibilityZoom = 1.5;
+    private const double DragSpeedMultiplier = 2.0;
     private bool ShowCityProgress => _zoom >= ProgressVisibilityZoom;
 
     private readonly System.Windows.Threading.DispatcherTimer _scrollTimer;
     private Point _mousePosition;
     private City? _hoveredCity;
+
+    private static readonly TimeSpan DragHoldDuration =
+    TimeSpan.FromSeconds(0.05);
+
+    private readonly System.Windows.Threading.DispatcherTimer _dragTimer;
+
+    private bool _isDragPending;
+    private bool _isDragging;
+
+    private Point _lastDragPosition;
 
     public static readonly DependencyProperty ProvincesProperty =
         DependencyProperty.Register(
@@ -113,6 +124,13 @@ public class ProvinceMapControl : FrameworkElement
         };
 
         _scrollTimer.Tick += OnScrollTimerTick;
+
+        _dragTimer = new System.Windows.Threading.DispatcherTimer
+        {
+            Interval = DragHoldDuration
+        };
+
+        _dragTimer.Tick += OnDragTimerTick;
     }    
 
     protected override void OnRender(DrawingContext drawingContext)
@@ -171,6 +189,20 @@ public class ProvinceMapControl : FrameworkElement
 
         _mousePosition = e.GetPosition(this);
 
+        if (_isDragging)
+        {
+            Vector movement = _mousePosition - _lastDragPosition;
+
+            _panOffset -= movement * DragSpeedMultiplier;
+            _lastDragPosition = _mousePosition;
+
+            ClampPanOffset();
+            InvalidateVisual();
+
+            e.Handled = true;
+            return;
+        }
+
         City? hoveredCity = FindCityAtPosition(_mousePosition);
 
         if (_hoveredCity != hoveredCity)
@@ -206,14 +238,59 @@ public class ProvinceMapControl : FrameworkElement
 
         City? city = FindCityAtPosition(mousePosition);
 
-        SetCurrentValue(SelectedCityProperty, city);
+        if (city is not null)
+        {
+            SetCurrentValue(SelectedCityProperty, city);
+            e.Handled = true;
+            return;
+        }
+
+        // Empty map: clear selection and prepare dragging.
+        SetCurrentValue(SelectedCityProperty, null);
+
+        _isDragPending = true;
+        _isDragging = false;
+
+        _lastDragPosition = mousePosition;
+
+        CaptureMouse();
+        _dragTimer.Start();
+
+        e.Handled = true;
+    }      
+
+    protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
+    {
+        base.OnMouseLeftButtonUp(e);
+
+        StopDragging();
 
         e.Handled = true;
     }
 
+    protected override void OnLostMouseCapture(MouseEventArgs e)
+    {
+        base.OnLostMouseCapture(e);
+
+        StopDragging();
+    }
+
+    private void StopDragging()
+    {
+        _dragTimer.Stop();
+
+        _isDragPending = false;
+        _isDragging = false;
+
+        if (IsMouseCaptured)
+            ReleaseMouseCapture();
+    }
 
     private void OnScrollTimerTick(object? sender, EventArgs e)
     {
+        if (_isDragPending || _isDragging)
+            return;
+
         Vector direction = CalculateScrollDirection();
 
         if (direction.LengthSquared == 0)
@@ -768,5 +845,18 @@ public class ProvinceMapControl : FrameworkElement
 
         // Marker selection always takes priority.
         return closestMarkerCity ?? closestLabelCity;
+    }
+
+    private void OnDragTimerTick(object? sender, EventArgs e)
+    {
+        _dragTimer.Stop();
+
+        if (!_isDragPending || Mouse.LeftButton != MouseButtonState.Pressed)
+            return;
+
+        _isDragPending = false;
+        _isDragging = true;
+
+        _lastDragPosition = Mouse.GetPosition(this);
     }
 }

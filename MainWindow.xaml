@@ -6,7 +6,11 @@
         xmlns:controls="clr-namespace:ProgressMap.Controls"
         xmlns:local="clr-namespace:ProgressMap"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow"
+        Width="1600"
+        Height="800"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized">
     <Grid Background="#17232B">
         <controls:ProvinceMapControl
         Provinces="{Binding Provinces}"
