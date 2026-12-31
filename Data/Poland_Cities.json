@@ -322,28 +322,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          20.15837,
-          51.95485
-        ]
-      },
-      "properties": {
-        "name": "Skierniewice",
-        "country": "Poland",
-        "region": "Łódź Voivodeship",
-        "provinceId": "PL-LD",
-        "population": 49042,
-        "populationYear": null,
-        "settlementType": "city",
-        "id": "PL-759123",
-        "geoname_id": 759123,
-        "sourceFeatureType": "seat of a second-order administrative division"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           19.93658,
           50.06143
         ]
@@ -857,28 +835,6 @@
         "settlementType": "city",
         "id": "PL-762863",
         "geoname_id": 762863,
-        "sourceFeatureType": "seat of a second-order administrative division"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          21.74898,
-          50.68265
-        ]
-      },
-      "properties": {
-        "name": "Sandomierz",
-        "country": "Poland",
-        "region": "Świętokrzyskie",
-        "provinceId": "PL-SK",
-        "population": 25087,
-        "populationYear": null,
-        "settlementType": "city",
-        "id": "PL-759603",
-        "geoname_id": 759603,
         "sourceFeatureType": "seat of a second-order administrative division"
       }
     },

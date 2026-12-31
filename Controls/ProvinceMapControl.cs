@@ -13,7 +13,7 @@ public class ProvinceMapControl : FrameworkElement
     private const double ZoomFactor = 1.15;
     private const double MapMargin = 30;
     private const double ExternalMapMargin = 100;
-    private const double BorderThickness = 0.02;
+    private const double BorderThickness = 0.01;
     private const double CityMarkerRadius = 5;
 
     private const double ProgressBarWidth = 100;
@@ -28,6 +28,7 @@ public class ProvinceMapControl : FrameworkElement
 
     private readonly System.Windows.Threading.DispatcherTimer _scrollTimer;
     private Point _mousePosition;
+    private City? _hoveredCity;
 
     public static readonly DependencyProperty ProvincesProperty =
         DependencyProperty.Register(
@@ -147,6 +148,14 @@ public class ProvinceMapControl : FrameworkElement
         base.OnMouseMove(e);
 
         _mousePosition = e.GetPosition(this);
+
+        City? hoveredCity = FindCityAtPosition(_mousePosition);
+
+        if (_hoveredCity != hoveredCity)
+        {
+            _hoveredCity = hoveredCity;
+            InvalidateVisual();
+        }
     }
 
     protected override void OnMouseEnter(MouseEventArgs e)
@@ -162,6 +171,9 @@ public class ProvinceMapControl : FrameworkElement
         base.OnMouseLeave(e);
 
         _scrollTimer.Stop();
+
+        _hoveredCity = null;
+        InvalidateVisual();
     }
     private void OnScrollTimerTick(object? sender, EventArgs e)
     {
@@ -440,12 +452,22 @@ public class ProvinceMapControl : FrameworkElement
 
             Point position = MapProjection.Project(location);
 
+            bool isHovered = city == _hoveredCity;
+
+            var markerFill = isHovered
+                ? Brushes.White
+                : fill;
+
+            double radius = isHovered
+                ? markerRadius * 1.5
+                : markerRadius;
+
             drawingContext.DrawEllipse(
-                fill,
+                markerFill,
                 border,
                 position,
-                markerRadius,
-                markerRadius
+                radius,
+                radius
             );
         }
     }
@@ -582,5 +604,43 @@ public class ProvinceMapControl : FrameworkElement
             3,
             3
         );
+    }
+
+    private City? FindCityAtPosition(Point mousePosition)
+    {
+        if (Cities is null)
+            return null;
+
+        Rect bounds = CalculateBounds();
+
+        if (!CanRender(bounds))
+            return null;
+
+        double scale = CalculateScale(bounds) * _zoom;
+
+        Vector offset = CalculateCenterOffset(bounds, scale) + _panOffset;
+
+        const double hitRadius = 10;
+
+        foreach (var city in Cities)
+        {
+            var location = new GeoPoint
+            {
+                Longitude = city.Longitude,
+                Latitude = city.Latitude
+            };
+
+            Point mapPosition = MapProjection.Project(location);
+
+            Point screenPosition = new(
+                (mapPosition.X - bounds.X) * scale + offset.X,
+                (mapPosition.Y - bounds.Y) * scale + offset.Y
+            );
+
+            if ((screenPosition - mousePosition).Length <= hitRadius)
+                return city;
+        }
+
+        return null;
     }
 }
