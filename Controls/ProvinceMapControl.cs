@@ -1,4 +1,5 @@
-﻿using ProgressMap.Models;
+﻿using ProgressMap.Rendering;
+using ProgressMap.Models;
 using ProgressMap.Services;
 using System.Windows;
 using System.Windows.Input;
@@ -155,7 +156,12 @@ public class ProvinceMapControl : FrameworkElement
 
         try
         {
-            DrawProvinces(drawingContext);
+            ProvinceRenderer.Draw(
+                drawingContext,
+                Provinces ?? Array.Empty<Province>(),
+                BorderThickness
+            );
+
             DrawCities(drawingContext, scale);
             DrawCityLabels(drawingContext, scale);
         }
@@ -369,60 +375,6 @@ public class ProvinceMapControl : FrameworkElement
             new TranslateTransform(-bounds.X, -bounds.Y)
         );
     }
-
-    private void DrawProvinces(DrawingContext drawingContext)
-    {
-        var fill = Brushes.DarkSlateGray;
-        var border = new Pen(Brushes.LightGray, BorderThickness);
-
-        foreach (var province in Provinces ?? Array.Empty<Province>())
-        {
-            StreamGeometry geometry = CreateProvinceGeometry(province);
-
-            drawingContext.DrawGeometry(fill, border, geometry);
-        }
-    }
-    private static StreamGeometry CreateProvinceGeometry(Province province)
-    {
-        var geometry = new StreamGeometry
-        {
-            FillRule = FillRule.EvenOdd
-        };
-
-        using (var context = geometry.Open())
-        {
-            foreach (var polygon in province.Polygons)
-            {
-                foreach (var ring in polygon.Rings)
-                {
-                    DrawRing(context, ring);
-                }
-            }
-        }
-
-        geometry.Freeze();
-
-        return geometry;
-    }
-
-    private static void DrawRing(
-        StreamGeometryContext context,
-        List<GeoPoint> ring)
-    {
-        if (ring.Count < 3)
-            return;
-
-        Point start = MapProjection.Project(ring[0]);
-
-        context.BeginFigure(start, true, true);
-
-        var points = ring.Skip(1)
-            .Select(MapProjection.Project)
-            .ToList();
-
-        context.PolyLineTo(points, true, false);
-    }
-
     private static void RestoreDrawingContext(DrawingContext drawingContext)
     {
         drawingContext.Pop();
