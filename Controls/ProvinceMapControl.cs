@@ -1,4 +1,5 @@
 ﻿using ProgressMap.Rendering;
+using ProgressMap.Navigation;
 using ProgressMap.Models;
 using ProgressMap.Services;
 using System.Windows;
@@ -340,12 +341,11 @@ public class ProvinceMapControl : FrameworkElement
 
     private double CalculateScale(Rect bounds)
     {
-        double availableWidth = ActualWidth - 2 * MapMargin;
-        double availableHeight = ActualHeight - 2 * MapMargin;
-
-        return Math.Min(
-            availableWidth / bounds.Width,
-            availableHeight / bounds.Height
+        return MapViewport.CalculateScale(
+            bounds,
+            ActualWidth,
+            ActualHeight,
+            MapMargin
         );
     }
 
