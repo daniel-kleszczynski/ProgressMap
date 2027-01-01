@@ -44,6 +44,19 @@ public static class MapViewport
         return new Vector(offsetX, offsetY);
     }
 
+    public static bool CanRender(
+        Rect bounds,
+        double viewportWidth,
+        double viewportHeight,
+        double margin)
+    {
+        return !bounds.IsEmpty
+            && bounds.Width > 0
+            && bounds.Height > 0
+            && viewportWidth > 2 * margin
+            && viewportHeight > 2 * margin;
+    }
+
     public static double CalculateScale(
         Rect bounds,
         double viewportWidth,

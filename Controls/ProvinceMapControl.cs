@@ -332,11 +332,12 @@ public class ProvinceMapControl : FrameworkElement
 
     private bool CanRender(Rect bounds)
     {
-        return !bounds.IsEmpty
-            && bounds.Width > 0
-            && bounds.Height > 0
-            && ActualWidth > 2 * MapMargin
-            && ActualHeight > 2 * MapMargin;
+        return MapViewport.CanRender(
+            bounds,
+            ActualWidth,
+            ActualHeight,
+            MapMargin
+        );
     }
 
     private double CalculateScale(Rect bounds)
