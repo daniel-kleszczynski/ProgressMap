@@ -366,22 +366,18 @@ public class ProvinceMapControl : FrameworkElement
         double scale,
         Vector offset)
     {
-        drawingContext.PushTransform(
-            new TranslateTransform(offset.X, offset.Y)
+        Matrix matrix = MapViewport.CalculateTransform(
+            bounds,
+            scale,
+            offset
         );
 
         drawingContext.PushTransform(
-            new ScaleTransform(scale, scale)
-        );
-
-        drawingContext.PushTransform(
-            new TranslateTransform(-bounds.X, -bounds.Y)
+            new MatrixTransform(matrix)
         );
     }
     private static void RestoreDrawingContext(DrawingContext drawingContext)
     {
-        drawingContext.Pop();
-        drawingContext.Pop();
         drawingContext.Pop();
     }
 
@@ -398,54 +394,13 @@ public class ProvinceMapControl : FrameworkElement
 
         double scale = CalculateScale(bounds) * _zoom;
 
-        double mapWidth = bounds.Width * scale;
-        double mapHeight = bounds.Height * scale;
-
-        Vector centerOffset = CalculateCenterOffset(bounds, scale);
-
-        double minOffsetX;
-        double maxOffsetX;
-
-        double minOffsetY;
-        double maxOffsetY;
-
-        if (mapWidth <= ActualWidth - 2 * ExternalMapMargin)
-        {
-            // Small map: keep it centered.
-            minOffsetX = maxOffsetX = 0;
-        }
-        else
-        {
-            minOffsetX =
-                ActualWidth - ExternalMapMargin - mapWidth - centerOffset.X;
-
-            maxOffsetX =
-                ExternalMapMargin - centerOffset.X;
-        }
-
-        if (mapHeight <= ActualHeight - 2 * ExternalMapMargin)
-        {
-            minOffsetY = maxOffsetY = 0;
-        }
-        else
-        {
-            minOffsetY =
-                ActualHeight - ExternalMapMargin - mapHeight - centerOffset.Y;
-
-            maxOffsetY =
-                ExternalMapMargin - centerOffset.Y;
-        }
-
-        _panOffset.X = Math.Clamp(
-            _panOffset.X,
-            minOffsetX,
-            maxOffsetX
-        );
-
-        _panOffset.Y = Math.Clamp(
-            _panOffset.Y,
-            minOffsetY,
-            maxOffsetY
+        _panOffset = MapViewport.ClampPanOffset(
+            bounds,
+            scale,
+            ActualWidth,
+            ActualHeight,
+            ExternalMapMargin,
+            _panOffset
         );
     }
 
@@ -456,23 +411,19 @@ public class ProvinceMapControl : FrameworkElement
         if (!CanRender(bounds))
             return;
 
-        double oldScale = CalculateScale(bounds) * _zoom;
-        double newScale = CalculateScale(bounds) * newZoom;
+        double baseScale = CalculateScale(bounds);
 
-        Vector oldCenter = CalculateCenterOffset(bounds, oldScale);
-        Vector newCenter = CalculateCenterOffset(bounds, newScale);
+        double oldScale = baseScale * _zoom;
+        double newScale = baseScale * newZoom;
 
-        // Find the map coordinate currently under the cursor.
-        Point mapPosition = new Point(
-            (mousePosition.X - oldCenter.X - _panOffset.X) / oldScale,
-            (mousePosition.Y - oldCenter.Y - _panOffset.Y) / oldScale
-        );
-
-        // Adjust panning so that the same map coordinate
-        // remains under the cursor after zooming.
-        _panOffset = new Vector(
-            mousePosition.X - mapPosition.X * newScale - newCenter.X,
-            mousePosition.Y - mapPosition.Y * newScale - newCenter.Y
+        _panOffset = MapViewport.CalculateZoomPanOffset(
+            bounds,
+            mousePosition,
+            oldScale,
+            newScale,
+            _panOffset,
+            ActualWidth,
+            ActualHeight
         );
 
         _zoom = newZoom;

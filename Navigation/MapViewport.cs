@@ -1,6 +1,7 @@
 ﻿using ProgressMap.Models;
 using ProgressMap.Services;
 using System.Windows;
+using System.Windows.Media;
 
 namespace ProgressMap.Navigation;
 
@@ -69,6 +70,101 @@ public static class MapViewport
         return Math.Min(
             availableWidth / bounds.Width,
             availableHeight / bounds.Height
+        );
+    }
+
+    public static Matrix CalculateTransform(
+        Rect bounds,
+        double scale,
+        Vector offset)
+    {
+        Matrix matrix = Matrix.Identity;
+
+        matrix.Translate(-bounds.X, -bounds.Y);
+        matrix.Scale(scale, scale);
+        matrix.Translate(offset.X, offset.Y);
+
+        return matrix;
+    }
+
+    public static Vector CalculateZoomPanOffset(
+        Rect bounds,
+        Point mousePosition,
+        double oldScale,
+        double newScale,
+        Vector panOffset,
+        double viewportWidth,
+        double viewportHeight)
+    {
+        Vector oldCenter = CalculateCenterOffset(
+            bounds, oldScale, viewportWidth, viewportHeight);
+
+        Vector newCenter = CalculateCenterOffset(
+            bounds, newScale, viewportWidth, viewportHeight);
+
+        Point mapPosition = new(
+            (mousePosition.X - oldCenter.X - panOffset.X) / oldScale,
+            (mousePosition.Y - oldCenter.Y - panOffset.Y) / oldScale
+        );
+
+        return new Vector(
+            mousePosition.X - mapPosition.X * newScale - newCenter.X,
+            mousePosition.Y - mapPosition.Y * newScale - newCenter.Y
+        );
+    }
+
+    public static Vector ClampPanOffset(
+        Rect bounds,
+        double scale,
+        double viewportWidth,
+        double viewportHeight,
+        double externalMargin,
+        Vector panOffset)
+    {
+        double mapWidth = bounds.Width * scale;
+        double mapHeight = bounds.Height * scale;
+
+        Vector centerOffset = CalculateCenterOffset(
+            bounds,
+            scale,
+            viewportWidth,
+            viewportHeight
+        );
+
+        double minOffsetX;
+        double maxOffsetX;
+        double minOffsetY;
+        double maxOffsetY;
+
+        if (mapWidth <= viewportWidth - 2 * externalMargin)
+        {
+            minOffsetX = maxOffsetX = 0;
+        }
+        else
+        {
+            minOffsetX =
+                viewportWidth - externalMargin - mapWidth - centerOffset.X;
+
+            maxOffsetX =
+                externalMargin - centerOffset.X;
+        }
+
+        if (mapHeight <= viewportHeight - 2 * externalMargin)
+        {
+            minOffsetY = maxOffsetY = 0;
+        }
+        else
+        {
+            minOffsetY =
+                viewportHeight - externalMargin - mapHeight - centerOffset.Y;
+
+            maxOffsetY =
+                externalMargin - centerOffset.Y;
+        }
+
+        return new Vector(
+            Math.Clamp(panOffset.X, minOffsetX, maxOffsetX),
+            Math.Clamp(panOffset.Y, minOffsetY, maxOffsetY)
         );
     }
 }
