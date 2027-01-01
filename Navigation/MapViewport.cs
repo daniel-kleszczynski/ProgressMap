@@ -18,4 +18,16 @@ public static class MapViewport
             availableHeight / bounds.Height
         );
     }
+
+    public static Vector CalculateCenterOffset(
+        Rect bounds,
+        double scale,
+        double viewportWidth,
+        double viewportHeight)
+    {
+        double offsetX = (viewportWidth - bounds.Width * scale) / 2;
+        double offsetY = (viewportHeight - bounds.Height * scale) / 2;
+
+        return new Vector(offsetX, offsetY);
+    }
 }

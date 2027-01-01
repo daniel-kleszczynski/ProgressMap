@@ -351,10 +351,12 @@ public class ProvinceMapControl : FrameworkElement
 
     private Vector CalculateCenterOffset(Rect bounds, double scale)
     {
-        double offsetX = (ActualWidth - bounds.Width * scale) / 2;
-        double offsetY = (ActualHeight - bounds.Height * scale) / 2;
-
-        return new Vector(offsetX, offsetY);
+        return MapViewport.CalculateCenterOffset(
+            bounds,
+            scale,
+            ActualWidth,
+            ActualHeight
+        );
     }
 
     private static void ApplyMapTransform(
