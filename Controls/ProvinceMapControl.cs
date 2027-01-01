@@ -432,49 +432,18 @@ public class ProvinceMapControl : FrameworkElement
         InvalidateVisual();
     }
 
-    private void DrawCities(DrawingContext drawingContext, double scale)
+    private void DrawCities(
+    DrawingContext drawingContext,
+    double scale)
     {
-        if (Cities is null)
-            return;
-
-        var fill = Brushes.Gold;
-        var border = new Pen(Brushes.Black, 1.0 / scale);
-
-        double markerRadius = CityMarkerRadius / scale;
-
-        foreach (var city in Cities)
-        {
-            var location = new GeoPoint
-            {
-                Longitude = city.Longitude,
-                Latitude = city.Latitude
-            };
-
-            Point position = MapProjection.Project(location);
-
-            bool isSelected = city == SelectedCity;
-            bool isHovered = city == _hoveredCity;
-
-            var markerFill = isSelected
-                ? Brushes.LimeGreen
-                : isHovered
-                    ? Brushes.White
-                    : Brushes.Gold;
-
-            double radius = isSelected
-                ? markerRadius * 1.8
-                : isHovered
-                    ? markerRadius * 1.5
-                    : markerRadius;
-
-            drawingContext.DrawEllipse(
-                markerFill,
-                border,
-                position,
-                radius,
-                radius
-            );
-        }
+        CityRenderer.DrawCities(
+            drawingContext,
+            Cities,
+            SelectedCity,
+            _hoveredCity,
+            scale,
+            CityMarkerRadius
+        );
     }
     private void DrawCityLabels(DrawingContext drawingContext, double scale)
     {
