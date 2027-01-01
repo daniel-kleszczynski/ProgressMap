@@ -1,6 +1,7 @@
-﻿using ProgressMap.Rendering;
-using ProgressMap.Navigation;
+﻿using ProgressMap.Interaction;
 using ProgressMap.Models;
+using ProgressMap.Navigation;
+using ProgressMap.Rendering;
 using ProgressMap.Services;
 using System.Windows;
 using System.Windows.Input;
@@ -659,111 +660,22 @@ public class ProvinceMapControl : FrameworkElement
 
         double pixelsPerDip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
 
-        City? closestMarkerCity = null;
-        double closestMarkerDistance = double.MaxValue;
-
-        City? closestLabelCity = null;
-        double closestLabelDistance = double.MaxValue;
-
-        foreach (var city in Cities)
-        {
-            Point mapPosition = MapProjection.Project(new GeoPoint
-            {
-                Longitude = city.Longitude,
-                Latitude = city.Latitude
-            });
-
-            Point screenPosition = new(
-                (mapPosition.X - bounds.X) * scale + offset.X,
-                (mapPosition.Y - bounds.Y) * scale + offset.Y
-            );
-
-            // Check marker distance.
-            double markerDistance =
-                (screenPosition - mousePosition).Length;
-
-            if (markerDistance <= CityMarkerHitRadius &&
-                markerDistance < closestMarkerDistance)
-            {
-                closestMarkerCity = city;
-                closestMarkerDistance = markerDistance;
-            }
-
-            // Calculate label dimensions.
-            var nameText = new FormattedText(
-                city.Name,
-                System.Globalization.CultureInfo.CurrentCulture,
-                FlowDirection.LeftToRight,
-                new Typeface("Segoe UI"),
-                12,
-                Brushes.White,
-                pixelsPerDip
-            );
-
-            double labelX = screenPosition.X + CityMarkerRadius + 4;
-            double labelY = screenPosition.Y - nameText.Height / 2;
-
-            double labelWidth = nameText.Width;
-            double labelHeight = nameText.Height;
-
-            if (ShowCityProgress &&
-                CityProgress is not null &&
-                CityProgress.TryGetValue(city.Id, out var progress))
-            {
-                string progressLabel =
-                    $"{progress.CurrentPoints} / {progress.RequiredPoints} PP " +
-                    $"({progress.Percentage:F1}%)";
-
-                var progressText = new FormattedText(
-                    progressLabel,
-                    System.Globalization.CultureInfo.CurrentCulture,
-                    FlowDirection.LeftToRight,
-                    new Typeface("Segoe UI"),
-                    10,
-                    Brushes.LightGray,
-                    pixelsPerDip
-                );
-
-                labelWidth = Math.Max(
-                    labelWidth,
-                    Math.Max(progressText.Width, ProgressBarWidth)
-                );
-
-                labelHeight +=
-                    2 +
-                    progressText.Height +
-                    ProgressBarSpacing +
-                    ProgressBarHeight;
-            }
-
-            Rect labelBounds = new(
-                labelX - CityHitMargin,
-                labelY - CityHitMargin,
-                labelWidth + 2 * CityHitMargin,
-                labelHeight + 2 * CityHitMargin
-            );
-
-            if (labelBounds.Contains(mousePosition))
-            {
-                // Distance to the label's center.
-                Point labelCenter = new(
-                    labelBounds.X + labelBounds.Width / 2,
-                    labelBounds.Y + labelBounds.Height / 2
-                );
-
-                double labelDistance =
-                    (labelCenter - mousePosition).Length;
-
-                if (labelDistance < closestLabelDistance)
-                {
-                    closestLabelCity = city;
-                    closestLabelDistance = labelDistance;
-                }
-            }
-        }
-
-        // Marker selection always takes priority.
-        return closestMarkerCity ?? closestLabelCity;
+        return CityHitTester.FindCityAtPosition(
+            mousePosition,
+            Cities,
+            CityProgress,
+            bounds,
+            scale,
+            offset,
+            pixelsPerDip,
+            ShowCityProgress,
+            CityMarkerRadius,
+            CityMarkerHitRadius,
+            CityHitMargin,
+            ProgressBarWidth,
+            ProgressBarHeight,
+            ProgressBarSpacing
+        );
     }
 
     private void OnDragTimerTick(object? sender, EventArgs e)
