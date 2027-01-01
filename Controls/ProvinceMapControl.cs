@@ -386,27 +386,7 @@ public class ProvinceMapControl : FrameworkElement
 
     private Rect CalculateBounds()
     {
-        var points = (Provinces ?? Array.Empty<Province>())
-            .SelectMany(p => p.Polygons)
-            .SelectMany(p => p.Rings)
-            .SelectMany(r => r)
-            .Select(MapProjection.Project)
-            .ToList();
-
-        if (points.Count == 0)
-            return Rect.Empty;
-
-        double minX = points.Min(p => p.X);
-        double maxX = points.Max(p => p.X);
-        double minY = points.Min(p => p.Y);
-        double maxY = points.Max(p => p.Y);
-
-        return new Rect(
-            minX,
-            minY,
-            maxX - minX,
-            maxY - minY
-        );
+        return MapViewport.CalculateBounds(Provinces);
     }
     private void ClampPanOffset()
     {
