@@ -483,12 +483,9 @@ public class ProvinceMapControl : FrameworkElement
             );
 
             Point screenPosition = new(
-    (position.X - bounds.X) * scale + offset.X,
-    (position.Y - bounds.Y) * scale + offset.Y
-);
-
-            double labelX = screenPosition.X + CityMarkerRadius + 4;
-            double labelY = screenPosition.Y - nameText.Height / 2;
+            (position.X - bounds.X) * scale + offset.X,
+            (position.Y - bounds.Y) * scale + offset.Y
+             );
 
             double labelWidth = nameText.Width;
             double labelHeight = nameText.Height;
@@ -530,20 +527,20 @@ public class ProvinceMapControl : FrameworkElement
                     ProgressBarHeight;
             }
 
-            Rect labelBounds = new(
-                labelX,
-                labelY,
+            Rect labelBounds = CityLabelLayout.CalculateLabelBounds(
+                screenPosition,
+                CityMarkerRadius,
                 labelWidth,
                 labelHeight
             );
 
-            labelBounds.Inflate(4, 4);
-
-            if (occupiedAreas.Any(area => area.IntersectsWith(labelBounds)))
+            if (!CityLabelLayout.TryReserveLabel(
+                labelBounds,
+                occupiedAreas))
+            {
                 continue;
+            }
 
-            occupiedAreas.Add(labelBounds);
-            
             drawingContext.PushTransform(
                 new TranslateTransform(position.X, position.Y)
             );
